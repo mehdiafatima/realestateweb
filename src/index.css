@@ -2,9 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Premium Real Estate Design System - Professional & Elegant 
-All colors MUST be HSL for consistency and theming.
-*/
+
 
 @layer base {
   :root {
