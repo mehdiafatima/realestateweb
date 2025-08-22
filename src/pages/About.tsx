@@ -64,10 +64,10 @@ const About = () => {
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
           >
-            <h1 className="text-5xl font-display font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 sm:mb-6">
               About <span className="text-gradient">PremiumEstate</span>
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
+            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
               We are passionate professionals dedicated to helping you discover exceptional properties 
               and achieve your real estate dreams. With decades of combined experience in luxury markets, 
               we bring unparalleled expertise to every transaction.
@@ -85,13 +85,13 @@ const About = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-display font-bold mb-4">Our Track Record</h2>
-            <p className="text-xl text-muted-foreground">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-4">Our Track Record</h2>
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
               Numbers that speak to our commitment and success
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
@@ -100,12 +100,12 @@ const About = () => {
                 transition={{ delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 text-center card-hover">
-                  <div className={`inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 ${stat.color} bg-current/10`}>
-                    <stat.icon className={`w-8 h-8 ${stat.color}`} />
+                 <Card className="p-4 sm:p-6 text-center card-hover">
+                  <div className={`inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full mb-3 sm:mb-4 ${stat.color} bg-current/10`}>
+                    <stat.icon className={`w-6 h-6 sm:w-8 sm:h-8 ${stat.color}`} />
                   </div>
-                  <div className="text-3xl font-bold text-primary mb-2">{stat.value}</div>
-                  <div className="text-muted-foreground">{stat.label}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">{stat.value}</div>
+                  <div className="text-sm sm:text-base text-muted-foreground">{stat.label}</div>
                 </Card>
               </motion.div>
             ))}
@@ -122,13 +122,13 @@ const About = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-display font-bold mb-4">Our Core Values</h2>
-            <p className="text-xl text-muted-foreground">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-4">Our Core Values</h2>
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
               The principles that guide everything we do
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {values.map((value, index) => (
               <motion.div
                 key={value.title}
@@ -137,12 +137,12 @@ const About = () => {
                 transition={{ delay: index * 0.2 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-8 text-center card-hover h-full">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-6">
-                    <value.icon className="w-8 h-8 text-primary-foreground" />
+                <Card className="p-6 sm:p-8 text-center card-hover h-full">
+                  <div className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-primary rounded-full mb-4 sm:mb-6">
+                    <value.icon className="w-6 h-6 sm:w-8 sm:h-8 text-primary-foreground" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-4">{value.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{value.description}</p>
+                  <h3 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4">{value.title}</h3>
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{value.description}</p>
                 </Card>
               </motion.div>
             ))}
@@ -159,13 +159,13 @@ const About = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-display font-bold mb-4">Meet Our Team</h2>
-            <p className="text-xl text-muted-foreground">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-4">Meet Our Team</h2>
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
               Expert professionals dedicated to your success
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
             {team.map((member, index) => (
               <motion.div
                 key={member.name}
@@ -204,8 +204,8 @@ const About = () => {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-display font-bold mb-8">Our Mission</h2>
-            <p className="text-xl leading-relaxed text-primary-foreground/90">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-6 sm:mb-8">Our Mission</h2>
+            <p className="text-lg sm:text-xl leading-relaxed text-primary-foreground/90 max-w-4xl mx-auto">
               "To redefine the luxury real estate experience by combining deep market expertise 
               with personalized service, helping our clients not just find properties, but 
               discover homes where their stories unfold and their dreams take shape."

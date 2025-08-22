@@ -99,8 +99,8 @@ const Properties = () => {
           animate={{ y: 0, opacity: 1 }}
           className="text-center mb-8"
         >
-          <h1 className="text-4xl font-display font-bold mb-4">Premium Properties</h1>
-          <p className="text-xl text-muted-foreground">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-4">Premium Properties</h1>
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
             Discover exceptional homes curated for luxury living
           </p>
         </motion.div>
@@ -117,21 +117,21 @@ const Properties = () => {
 
       {/* Filters and Controls */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div className="flex items-center space-x-4">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 w-full lg:w-auto">
             <Button
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center space-x-2"
+              className="flex items-center space-x-2 w-full sm:w-auto"
             >
               <SlidersHorizontal className="w-4 h-4" />
               <span>Filters</span>
             </Button>
             
-            <div className="flex items-center space-x-2">
-              <span className="text-sm text-muted-foreground">Sort by:</span>
+            <div className="flex flex-col xs:flex-row items-start xs:items-center space-y-2 xs:space-y-0 xs:space-x-2 w-full sm:w-auto">
+              <span className="text-sm text-muted-foreground whitespace-nowrap">Sort by:</span>
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-40">
+                <SelectTrigger className="w-full xs:w-40">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -145,24 +145,26 @@ const Properties = () => {
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <span className="text-sm text-muted-foreground">{properties.length} properties found</span>
-            <div className="flex border rounded-md">
+          <div className="flex flex-col xs:flex-row items-start xs:items-center space-y-2 xs:space-y-0 xs:space-x-2 w-full lg:w-auto">
+            <span className="text-sm text-muted-foreground whitespace-nowrap">{properties.length} properties found</span>
+            <div className="flex border rounded-md w-full xs:w-auto">
               <Button
                 variant={viewMode === 'grid' ? 'default' : 'ghost'}
                 size="sm"
                 onClick={() => setViewMode('grid')}
-                className="rounded-r-none"
+                className="rounded-r-none flex-1 xs:flex-none"
               >
                 <Grid className="w-4 h-4" />
+                <span className="ml-2 xs:hidden">Grid</span>
               </Button>
               <Button
                 variant={viewMode === 'list' ? 'default' : 'ghost'}
                 size="sm"
                 onClick={() => setViewMode('list')}
-                className="rounded-l-none"
+                className="rounded-l-none flex-1 xs:flex-none"
               >
                 <List className="w-4 h-4" />
+                <span className="ml-2 xs:hidden">List</span>
               </Button>
             </div>
           </div>
@@ -176,8 +178,8 @@ const Properties = () => {
             exit={{ height: 0, opacity: 0 }}
             className="mt-6"
           >
-            <Card className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <Card className="p-4 sm:p-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
                 <Select>
                   <SelectTrigger>
                     <SelectValue placeholder="Bedrooms" />
@@ -236,9 +238,9 @@ const Properties = () => {
 
       {/* Properties Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <div className={`grid gap-8 ${
+        <div className={`grid gap-6 sm:gap-8 ${
           viewMode === 'grid' 
-            ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' 
+            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' 
             : 'grid-cols-1'
         }`}>
           {properties.map((property, index) => (

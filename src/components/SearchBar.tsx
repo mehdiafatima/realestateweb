@@ -16,8 +16,8 @@ const SearchBar = () => {
   };
 
   return (
-    <Card className="p-6 bg-white/95 backdrop-blur-md shadow-xl border-0">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <Card className="p-4 sm:p-6 bg-white/95 backdrop-blur-md shadow-xl border-0">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Location */}
         <div className="relative">
           <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -25,13 +25,13 @@ const SearchBar = () => {
             placeholder="Enter location..."
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            className="pl-10 h-12 border-border"
+            className="pl-10 h-10 sm:h-12 border-border text-sm sm:text-base"
           />
         </div>
 
         {/* Property Type */}
         <Select value={propertyType} onValueChange={setPropertyType}>
-          <SelectTrigger className="h-12">
+          <SelectTrigger className="h-10 sm:h-12 text-sm sm:text-base">
             <div className="flex items-center">
               <Home className="w-4 h-4 mr-2 text-muted-foreground" />
               <SelectValue placeholder="Property Type" />
@@ -49,7 +49,7 @@ const SearchBar = () => {
 
         {/* Price Range */}
         <Select value={priceRange} onValueChange={setPriceRange}>
-          <SelectTrigger className="h-12">
+          <SelectTrigger className="h-10 sm:h-12 text-sm sm:text-base">
             <div className="flex items-center">
               <DollarSign className="w-4 h-4 mr-2 text-muted-foreground" />
               <SelectValue placeholder="Price Range" />
@@ -65,9 +65,10 @@ const SearchBar = () => {
         </Select>
 
         {/* Search Button */}
-        <Button onClick={handleSearch} className="h-12 btn-hero">
+        <Button onClick={handleSearch} className="h-10 sm:h-12 btn-hero text-sm sm:text-base lg:col-span-2 xl:col-span-1">
           <Search className="w-4 h-4 mr-2" />
-          Search Properties
+          <span className="hidden xs:inline">Search Properties</span>
+          <span className="xs:hidden">Search</span>
         </Button>
       </div>
     </Card>

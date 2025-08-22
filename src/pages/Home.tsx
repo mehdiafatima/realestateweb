@@ -61,19 +61,19 @@ const Home = () => {
       className="min-h-screen"
     >
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-20">
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${heroImage})` }}
         />
         <div className="absolute inset-0 bg-gradient-hero opacity-80" />
         
-        <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+        <div className="relative z-10 text-center text-white max-w-5xl mx-auto px-4 sm:px-6">
           <motion.h1
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-5xl md:text-7xl font-display font-bold mb-6"
+            className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-4 sm:mb-6 leading-tight"
           >
             Discover Your
             <span className="block text-accent">Dream Home</span>
@@ -83,7 +83,7 @@ const Home = () => {
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="text-xl md:text-2xl mb-8 text-white/90"
+            className="text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8 text-white/90 max-w-3xl mx-auto"
           >
             Luxury properties curated for the most discerning clients
           </motion.p>
@@ -92,13 +92,13 @@ const Home = () => {
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 sm:mb-12 max-w-lg sm:max-w-none mx-auto"
           >
-            <Button className="btn-hero text-lg px-8 py-4">
+            <Button className="btn-hero text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto">
               Explore Properties
-              <ArrowRight className="ml-2 w-5 h-5" />
+              <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
-            <Button className="btn-ghost-white text-lg px-8 py-4">
+            <Button className="btn-ghost-white text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto">
               Schedule Consultation
             </Button>
           </motion.div>
@@ -108,6 +108,7 @@ const Home = () => {
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.8 }}
+            className="w-full max-w-4xl mx-auto"
           >
             <SearchBar />
           </motion.div>
@@ -145,15 +146,15 @@ const Home = () => {
             initial={{ y: 30, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-12 sm:mb-16"
           >
-            <h2 className="text-4xl font-display font-bold mb-4">Featured Properties</h2>
-            <p className="text-xl text-muted-foreground">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-4">Featured Properties</h2>
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
               Handpicked luxury homes that define elegance and sophistication
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {featuredProperties.map((property, index) => (
               <motion.div
                 key={property.id}
@@ -189,17 +190,17 @@ const Home = () => {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-display font-bold mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-4 sm:mb-6">
               Ready to Find Your Perfect Home?
             </h2>
-            <p className="text-xl mb-8 text-primary-foreground/90">
+            <p className="text-lg sm:text-xl mb-6 sm:mb-8 text-primary-foreground/90 max-w-3xl mx-auto">
               Let our expert team guide you through the luxury real estate market
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button className="btn-accent text-lg px-8 py-4">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center max-w-lg sm:max-w-none mx-auto">
+              <Button className="btn-accent text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto">
                 Get Started Today
               </Button>
-              <Button className="btn-ghost-white text-lg px-8 py-4">
+              <Button className="btn-ghost-white text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto">
                 Speak with an Expert
               </Button>
             </div>

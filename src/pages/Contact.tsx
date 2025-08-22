@@ -68,29 +68,29 @@ const Contact = () => {
           animate={{ y: 0, opacity: 1 }}
           className="text-center mb-16"
         >
-          <h1 className="text-5xl font-display font-bold mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-4 sm:mb-6">
             Get In <span className="text-gradient">Touch</span>
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
             Ready to find your dream property or have questions about our services? 
             We're here to help you every step of the way.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
           {/* Contact Form */}
           <motion.div
             initial={{ x: -30, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.2 }}
           >
-            <Card className="p-8 shadow-lg">
+            <Card className="p-6 sm:p-8 shadow-lg">
               <CardHeader className="px-0 pt-0">
-                <CardTitle className="text-2xl">Send us a Message</CardTitle>
+                <CardTitle className="text-xl sm:text-2xl">Send us a Message</CardTitle>
               </CardHeader>
               <CardContent className="px-0">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium mb-2">First Name</label>
                       <Input placeholder="Your first name" required />
@@ -164,7 +164,7 @@ const Contact = () => {
             className="space-y-8"
           >
             {/* Contact Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 xs:grid-cols-2 gap-4 sm:gap-6">
               {contactInfo.map((info, index) => (
                 <motion.div
                   key={info.title}
@@ -172,14 +172,14 @@ const Contact = () => {
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.5 + index * 0.1 }}
                 >
-                  <Card className="p-6 card-hover">
-                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full mb-4 ${info.color} bg-current/10`}>
-                      <info.icon className={`w-6 h-6 ${info.color}`} />
+                  <Card className="p-4 sm:p-6 card-hover">
+                    <div className={`inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full mb-3 sm:mb-4 ${info.color} bg-current/10`}>
+                      <info.icon className={`w-5 h-5 sm:w-6 sm:h-6 ${info.color}`} />
                     </div>
-                    <h3 className="text-lg font-semibold mb-2">{info.title}</h3>
+                    <h3 className="text-base sm:text-lg font-semibold mb-2">{info.title}</h3>
                     <div className="space-y-1">
                       {info.details.map((detail, idx) => (
-                        <p key={idx} className="text-muted-foreground text-sm">
+                        <p key={idx} className="text-muted-foreground text-xs sm:text-sm">
                           {detail}
                         </p>
                       ))}
@@ -217,11 +217,11 @@ const Contact = () => {
               transition={{ delay: 1.0 }}
             >
               <Card className="p-6 bg-primary text-primary-foreground">
-                <h3 className="text-xl font-semibold mb-4">Need Immediate Assistance?</h3>
-                <p className="mb-6 text-primary-foreground/90">
+                <h3 className="text-lg sm:text-xl font-semibold mb-4">Need Immediate Assistance?</h3>
+                <p className="mb-4 sm:mb-6 text-sm sm:text-base text-primary-foreground/90">
                   Our team is available for urgent inquiries and property viewings.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col xs:flex-row gap-3">
                   <Button className="btn-accent">
                     <Phone className="w-4 h-4 mr-2" />
                     Call Now
